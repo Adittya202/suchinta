@@ -5,10 +5,10 @@
  */
 session_start();
 
-$host = '127.0.0.1';
-$db   = 'suchinta';
-$user = 'root';
-$pass = '';
+$host = 'sql105.infinityfree.com';
+$db   = 'if0_41985062_suchinta';
+$user = 'if0_41985062';
+$pass = 'credittransfer';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
@@ -104,7 +104,7 @@ try {
 
         body {
             font-family: var(--font-family);
-            background-color: #eae6df;
+            background-color: #efeae2; /* Consistent Beige value across entire screen */
             height: 100vh;
             width: 100vw;
             display: flex;
@@ -122,19 +122,20 @@ try {
             flex-direction: column;
             background-color: #ffffff;
             position: relative;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            border-radius: 0; /* Remove border-radius constraints */
+            box-shadow: none; /* Remove box-shadow constraints */
             overflow: hidden;
         }
 
-        /* Desktop border frame simulation */
+        /* Desktop border frame simulation removed for absolute 100% width and 100vh height */
         @media (min-width: 1440px) {
             body {
-                background: linear-gradient(180deg, #00a884 127px, #eae6df 127px);
+                background-color: #efeae2;
             }
             .app-container {
-                width: 1396px;
-                height: calc(100vh - 40px);
-                border-radius: 4px;
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
             }
         }
 
@@ -206,14 +207,14 @@ try {
         }
 
         .contact-name {
-            font-size: 15.5px;
+            font-size: 18px; /* Increased from 15.5px for zoom readability */
             font-weight: 600;
             color: #ffffff;
             letter-spacing: 0.1px;
         }
 
         .contact-status {
-            font-size: 12px;
+            font-size: 13.5px; /* Increased from 12px for zoom readability */
             color: #d1f4ec;
             display: flex;
             align-items: center;
@@ -360,10 +361,10 @@ try {
 
         /* Bubble core */
         .message-bubble {
-            max-width: 65%;
+            max-width: 75%; /* Optimized to 75% for reading comfort */
             min-width: 80px;
             padding: 6px 12px 6px 12px;
-            font-size: 14.2px;
+            font-size: 16px; /* Increased to 16px for zoom readability */
             line-height: 1.45;
             position: relative;
             box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
@@ -428,6 +429,7 @@ try {
 
         /* Content spacing */
         .message-text {
+            font-size: 16px; /* Increased to 16px for reading layout scaling */
             padding-right: 28px;
             white-space: pre-wrap;
             margin-bottom: 2px;
@@ -596,12 +598,12 @@ try {
 
         .message-input {
             width: 100%;
-            height: 42px;
+            height: 46px; /* Increased from 42px for readable scaling */
             background-color: #ffffff;
             border: none;
-            border-radius: 21px;
+            border-radius: 23px; /* Adjusted to 23px for perfectly rounded edges */
             padding: 0 18px;
-            font-size: 15px;
+            font-size: 16.5px; /* Increased from 15px for readable text typed size */
             outline: none;
             color: var(--wa-text-primary);
             font-family: inherit;
@@ -699,6 +701,105 @@ try {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
+
+        /* Profile Picture Preview Modal (WhatsApp Style) */
+        .avatar-modal {
+    display: none !important; /* Controlled purely by JS now */
+    position: fixed !important;
+    z-index: 99999 !important; /* Keeps it above absolutely everything */
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(11, 20, 26, 0.9) !important;
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+}
+
+        .avatar-modal.show {
+            opacity: 1;
+            visibility: visible;     /* Instantly animate visible */
+            pointer-events: auto;    /* Enable all target clicks and close actions */
+        }
+
+        .avatar-modal-content {
+            position: relative;
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 320px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+            transform: scale(0.9);
+            transition: transform 0.25s cubic-bezier(0.1, 0.8, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-modal.show .avatar-modal-content {
+            transform: scale(1);
+        }
+
+        .avatar-modal-close {
+            position: absolute;
+            top: 8px;
+            right: 14px;
+            color: #54656f;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.2s ease;
+        }
+
+        .avatar-modal-close:hover {
+            color: #111b21;
+        }
+
+        .avatar-modal-img-container {
+            width: 320px;
+            height: 320px;
+            position: relative;
+            background-color: #54656f; /* Muted WhatsApp gray fallback */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .modal-default-avatar-icon {
+            position: absolute;
+            color: #ffffff;
+            opacity: 0.65;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .avatar-modal-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1 !important; /* Brute-force override to prevent invisible loading bugs */
+    z-index: 2;
+}
+
+        .avatar-modal-title {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #111b21;
+            background-color: #ffffff;
+            text-align: left;
+            border-top: 1px solid #f0f2f5;
+        }
     </style>
 </head>
 <body>
@@ -710,7 +811,7 @@ try {
     <div class="app-container">
         <!-- --- HEADER --- -->
         <header class="chat-header">
-            <div class="header-left" onclick="window.location.reload();">
+            <div class="header-left">
                 <div class="avatar-container">
                     <div class="default-avatar-icon">
                         <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
@@ -1228,6 +1329,74 @@ try {
             }
             audioInitialized = true;
         });
+
+       // --- FORCE OVERRIDE AVATAR MODAL ENGINE ---
+const avatarTrigger = document.querySelector('.avatar-container');
+const avatarModal = document.getElementById('avatar-modal');
+const avatarClose = document.getElementById('avatar-modal-close');
+const modalImg = document.getElementById('avatar-modal-img');
+
+if (avatarTrigger && avatarModal) {
+    avatarTrigger.addEventListener('click', (e) => {
+        e.stopPropagation(); // Stop any parent container refresh/reload triggers
+        avatarModal.style.setProperty('display', 'flex', 'important'); // Force block rendering
+        if (modalImg) {
+            modalImg.style.setProperty('opacity', '1', 'important'); // Pull image into sight
+        }
+    });
+}
+
+if (avatarClose && avatarModal) {
+    avatarClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        avatarModal.style.setProperty('display', 'none', 'important'); // Drop frame completely
+    });
+}
+
+// Close cleanly if user clicks the dark backdrop blur area
+if (avatarModal) {
+    avatarModal.addEventListener('click', (e) => {
+        if (e.target === avatarModal) {
+            avatarModal.style.setProperty('display', 'none', 'important');
+        }
+    });
+}
+
+        // Clicking the name/status text reloads the page
+        if (profileDetails) {
+            profileDetails.addEventListener('click', () => {
+                window.location.reload();
+            });
+        }
+
+        if (avatarClose && avatarModal) {
+            avatarClose.addEventListener('click', (e) => {
+                e.stopPropagation();
+                avatarModal.classList.remove('show');
+            });
+        }
+
+        if (avatarModal) {
+            avatarModal.addEventListener('click', (e) => {
+                if (e.target === avatarModal) {
+                    avatarModal.classList.remove('show');
+                }
+            });
+        }
     </script>
+
+    <!-- Profile Picture Preview Modal -->
+    <div id="avatar-modal" class="avatar-modal">
+        <div class="avatar-modal-content">
+            <span class="avatar-modal-close" id="avatar-modal-close">&times;</span>
+            <div class="avatar-modal-img-container">
+                <div class="modal-default-avatar-icon">
+                    <svg viewBox="0 0 24 24" width="120" height="120" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+                <img id="avatar-modal-img" src="img/custom_dp.png" alt="Large Avatar View" class="avatar-modal-img" onerror="this.style.opacity='0';" onload="this.style.opacity='1';">
+            </div>
+            <div class="avatar-modal-title">Suchinta</div>
+        </div>
+    </div>
 </body>
 </html>
