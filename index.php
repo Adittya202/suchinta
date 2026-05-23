@@ -702,6 +702,10 @@ try {
     </style>
 </head>
 <body>
+    <!-- Hidden background audio loop -->
+    <audio id="bg-audio" loop>
+        <source src="audio/bg_music.mp3" type="audio/mpeg">
+    </audio>
 
     <div class="app-container">
         <!-- --- HEADER --- -->
@@ -727,6 +731,10 @@ try {
                 <!-- Voice Call -->
                 <button class="header-btn" title="Voice Call" disabled style="opacity: 0.45; cursor: default;">
                     <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02C8.79 6.33 8.6 5.14 8.6 3.91c0-.55-.45-1-1-1H3.99c-.56 0-1 .45-1 1C2.99 12.39 9.6 19 18 19.01c.56 0 1-.44 1-1v-2.63c0-.55-.45-1-1-1z"/></svg>
+                </button>
+                <!-- Background Music Toggle -->
+                <button class="header-btn" id="audio-toggle-btn" title="Mute/Unmute Music">
+                    <svg viewBox="0 0 24 24" id="audio-btn-icon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
                 </button>
                 <!-- Search -->
                 <button class="header-btn" title="Search Chat">
@@ -1182,6 +1190,43 @@ try {
             } catch (err) {
                 console.error(err);
             }
+        });
+
+        // --- Background Audio Feature ---
+        const bgAudio = document.getElementById('bg-audio');
+        const audioToggleBtn = document.getElementById('audio-toggle-btn');
+        const audioBtnIcon = document.getElementById('audio-btn-icon');
+        
+        let audioInitialized = false;
+
+        const playingSvg = `<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>`;
+        const mutedSvg = `<path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>`;
+
+        // 1. Typing trigger: play music upon typing the first character exactly once
+        messageInput.addEventListener('input', () => {
+            if (!audioInitialized && messageInput.value.length > 0) {
+                audioInitialized = true;
+                bgAudio.play().then(() => {
+                    audioBtnIcon.innerHTML = playingSvg;
+                }).catch(err => {
+                    console.log('Autoplay restriction or missing file: ' + err.message);
+                });
+            }
+        });
+
+        // 2. Manual toggle click
+        audioToggleBtn.addEventListener('click', () => {
+            if (bgAudio.paused) {
+                bgAudio.play().then(() => {
+                    audioBtnIcon.innerHTML = playingSvg;
+                }).catch(err => {
+                    console.log('Playback failed: ' + err.message);
+                });
+            } else {
+                bgAudio.pause();
+                audioBtnIcon.innerHTML = mutedSvg;
+            }
+            audioInitialized = true;
         });
     </script>
 </body>
