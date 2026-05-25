@@ -1,1 +1,4 @@
 # suchinta
+A whats app application model bot which replies in a particular pattern and also have some hidden features
+https://l.facebook.com/l.php?u=http%3A%2F%2Fsuchinta.fast-page.org%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAYnJpZBExUjVFcU50dmFYaDdmZ2xCbnNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR6sA32q84eXg_DLfG2KH1cD8EWCc5AysjdyuTvUGRgOmmD0tR-nJNQWoJy_ZQ_aem_Pm27HGdK193puRtNb08FlQ&h=AUDntLJcMzrLz1Z82vvx_3MexxiUCRyrl5aY6pomxgBKhbneSLuHs5zvQ1L9KXdk6A2JSHlCMwbIvgcFT6JddMhcSK5BMEmkx-HSJcajD0AllDjRDiP0xiVgvmIdtQ
+follow this link and give it a try
